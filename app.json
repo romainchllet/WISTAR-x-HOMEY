@@ -1,0 +1,352 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "community.wistar.shutters",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Wistar Shutters",
+    "fr": "Volets Wistar"
+  },
+  "description": {
+    "en": "Control Wistar 433 MHz rolling code roller shutters with Homey Pro, as an extra remote. No motor change, no extra hardware.",
+    "fr": "Pilote les volets roulants Wistar 433 MHz à code tournant avec la Homey Pro, comme une télécommande de plus. Sans changer le moteur ni ajouter de matériel."
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [
+    "homey:wireless:433"
+  ],
+  "brandColor": "#3B5B7A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Romain Chollet",
+    "email": "76668243+romainchllet@users.noreply.github.com"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Protocol decoded by bricodx (wistar-volet-mqtt, MIT licence)"
+      }
+    ]
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "send_pair_sequence",
+        "title": {
+          "en": "Send the pairing sequence",
+          "fr": "Envoyer la séquence d'appairage"
+        },
+        "hint": {
+          "en": "First put the motor in 'add a remote' mode with the original remote: UP+DOWN together, then STOP 8 times.",
+          "fr": "Mets d'abord le moteur en mode ajout avec la télécommande d'origine : HAUT+BAS ensemble, puis 8 fois STOP."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=volet"
+          }
+        ]
+      },
+      {
+        "id": "favorite_position",
+        "title": {
+          "en": "Go to the favourite position",
+          "fr": "Aller à la position favorite"
+        },
+        "hint": {
+          "en": "Sends a long STOP press, like holding STOP on the original remote.",
+          "fr": "Envoie un appui long sur STOP, comme quand on maintient STOP sur la télécommande d'origine."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=volet"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Wistar roller shutter",
+        "fr": "Volet roulant Wistar"
+      },
+      "class": "windowcoverings",
+      "capabilities": [
+        "windowcoverings_state",
+        "windowcoverings_set",
+        "wistar_diag"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "rf433"
+      ],
+      "images": {
+        "small": "/drivers/volet/assets/images/small.png",
+        "large": "/drivers/volet/assets/images/large.png",
+        "xlarge": "/drivers/volet/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "instructions"
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "repair"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Radio",
+            "fr": "Radio"
+          },
+          "children": [
+            {
+              "id": "preamble_pairs",
+              "type": "number",
+              "label": {
+                "en": "Wake-up signal length (pairs)",
+                "fr": "Longueur du signal de réveil (paires)"
+              },
+              "hint": {
+                "en": "Short wake-up signal sent before each frame. 58 is the maximum Homey's radio allows, 0 = none.",
+                "fr": "Signal de réveil court envoyé avant chaque trame. 58 est le maximum accepté par la radio de Homey, 0 = aucun."
+              },
+              "value": 58,
+              "min": 0,
+              "max": 58,
+              "step": 1
+            },
+            {
+              "id": "preamble_each_frame",
+              "type": "checkbox",
+              "label": {
+                "en": "Wake-up signal before every frame",
+                "fr": "Réveil avant chaque trame"
+              },
+              "hint": {
+                "en": "Needed on WSRE901 motors: Homey's radio cannot leave more than 32.7 ms of silence between frames, and the motor only recognises a frame after a wake-up signal or a long silence.",
+                "fr": "Nécessaire sur les moteurs WSRE901 : la radio de Homey ne sait pas laisser plus de 32,7 ms de silence entre les trames, et le moteur ne reconnaît une trame qu'après un signal de réveil ou un long silence."
+              },
+              "value": true
+            },
+            {
+              "id": "repetitions",
+              "type": "number",
+              "label": {
+                "en": "Frames for Up / Down",
+                "fr": "Trames pour Monter / Descendre"
+              },
+              "hint": {
+                "en": "Length of the press sent for Up and Down, about 0.14 s per frame. Some motors only make a small step on a short press and need a long press to travel all the way (15 frames worked on a WSRE901).",
+                "fr": "Longueur de l'appui envoyé pour Monter et Descendre, environ 0,14 s par trame. Certains moteurs ne font qu'un petit pas sur un appui bref et demandent un appui long pour aller au bout (15 trames ont suffi avec une WSRE901)."
+              },
+              "value": 15,
+              "min": 1,
+              "max": 80,
+              "step": 1
+            },
+            {
+              "id": "stop_frames",
+              "type": "number",
+              "label": {
+                "en": "Frames for Stop",
+                "fr": "Trames pour Stop"
+              },
+              "hint": {
+                "en": "Keep it short: a long STOP sends the shutter to its favourite position. One recognised frame is enough to stop.",
+                "fr": "À garder court : un STOP long envoie le volet à sa position favorite. Une seule trame reconnue suffit pour arrêter."
+              },
+              "value": 4,
+              "min": 1,
+              "max": 12,
+              "step": 1
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Position",
+            "fr": "Position"
+          },
+          "children": [
+            {
+              "id": "travel_up_s",
+              "type": "number",
+              "label": {
+                "en": "Full opening time (s)",
+                "fr": "Durée d'une montée complète (s)"
+              },
+              "hint": {
+                "en": "Time from fully closed to fully open, counted from the moment the shutter starts moving. Default measured on a large patio door shutter: time yours once with a stopwatch.",
+                "fr": "Temps pour passer de fermé à ouvert, compté à partir du moment où le volet commence à bouger. Valeur par défaut mesurée sur un volet de baie vitrée : chronomètre le tien une fois."
+              },
+              "value": 22.6,
+              "min": 3,
+              "max": 120,
+              "step": 0.1,
+              "units": {
+                "en": "s",
+                "fr": "s"
+              }
+            },
+            {
+              "id": "travel_down_s",
+              "type": "number",
+              "label": {
+                "en": "Full closing time (s)",
+                "fr": "Durée d'une descente complète (s)"
+              },
+              "hint": {
+                "en": "Time from fully open to fully closed, counted from the moment the shutter starts moving. Default measured on a large patio door shutter: time yours once with a stopwatch.",
+                "fr": "Temps pour passer d'ouvert à fermé, compté à partir du moment où le volet commence à bouger. Valeur par défaut mesurée sur un volet de baie vitrée : chronomètre le tien une fois."
+              },
+              "value": 20.9,
+              "min": 3,
+              "max": 120,
+              "step": 0.1,
+              "units": {
+                "en": "s",
+                "fr": "s"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Information",
+            "fr": "Informations"
+          },
+          "children": [
+            {
+              "id": "profile",
+              "type": "label",
+              "label": {
+                "en": "Remote type",
+                "fr": "Type de télécommande"
+              },
+              "value": ""
+            },
+            {
+              "id": "address",
+              "type": "label",
+              "label": {
+                "en": "Virtual remote address",
+                "fr": "Adresse de la télécommande virtuelle"
+              },
+              "value": ""
+            },
+            {
+              "id": "counter",
+              "type": "label",
+              "label": {
+                "en": "Rolling counter",
+                "fr": "Compteur tournant"
+              },
+              "value": ""
+            }
+          ]
+        }
+      ],
+      "id": "volet"
+    }
+  ],
+  "capabilities": {
+    "wistar_diag": {
+      "type": "string",
+      "title": {
+        "en": "Last transmission",
+        "fr": "Dernier envoi"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icon.svg"
+    }
+  },
+  "signals": {
+    "433": {
+      "wistar": {
+        "manchesterUnit": 405,
+        "manchesterMaxUnits": 16,
+        "words": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "interval": 6190,
+        "repetitions": 4,
+        "carrier": 433920000,
+        "minimalLength": 65,
+        "maximalLength": 126,
+        "txOnly": true
+      },
+      "wistar_slow": {
+        "manchesterUnit": 405,
+        "manchesterMaxUnits": 100,
+        "words": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "interval": 32700,
+        "repetitions": 7,
+        "carrier": 433920000,
+        "minimalLength": 65,
+        "maximalLength": 130,
+        "txOnly": true
+      }
+    }
+  }
+}

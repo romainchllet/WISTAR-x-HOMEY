@@ -1,0 +1,14 @@
+{
+  "name": "community.wistar.shutters",
+  "version": "1.0.0",
+  "description": "Volets roulants radio Wistar pour Homey",
+  "main": "app.js",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node test/wistar.test.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

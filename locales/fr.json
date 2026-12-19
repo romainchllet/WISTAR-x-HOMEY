@@ -1,0 +1,29 @@
+{
+  "pair": {
+    "default_name": "Volet Wistar",
+    "title": "Appairer le volet",
+    "repair_title": "Réparer le volet",
+    "intro": "Homey devient <strong>une télécommande de plus</strong> pour ce volet. Ta télécommande d'origine continue de marcher.",
+    "repair_intro": "Refaire l'appairage de ce volet, par exemple si le moteur a été réinitialisé.",
+    "step_near": "Place-toi près du volet, avec ta Homey à portée.",
+    "step_updown": "Sur la <strong>télécommande d'origine</strong> : appuie sur <strong>HAUT et BAS en même temps</strong>.",
+    "step_stop": "Dans les 10 secondes : appuie <strong>8 fois sur STOP</strong>. Le volet fait un petit <strong>va-et-vient</strong>.",
+    "step_send": "Tout de suite après, touche <strong>Envoyer l'appairage</strong> ci-dessous. Le volet doit refaire un va-et-vient.",
+    "remote": "Télécommande",
+    "remote_901": "WSRE901 / Saray Roll (compteur montant)",
+    "remote_1101": "WSRE1101N (compteur descendant)",
+    "wakeup": "Réveil",
+    "wakeup_short": "Court (58 paires, conseillé)",
+    "wakeup_none": "Aucun (si le volet ne réagit pas)",
+    "send": "Envoyer l'appairage",
+    "continue": "Le volet a fait un va-et-vient : continuer",
+    "done": "Terminé",
+    "sending": "Envoi en cours (environ 3 secondes)...",
+    "sent": "Séquence envoyée (adresse __address__). Si le volet a fait un va-et-vient, continue. Sinon, refais les étapes 2 et 3, puis réessaie avec le réveil sur Aucun.",
+    "sent_repair": "Séquence envoyée (adresse __address__).",
+    "error": "Erreur : "
+  },
+  "device": {
+    "invalid_address": "Adresse de télécommande invalide, supprime ce volet et rajoute-le."
+  }
+}

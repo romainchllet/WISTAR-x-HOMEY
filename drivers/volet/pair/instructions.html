@@ -1,0 +1,83 @@
+<style>
+  .wistar { font-size: 15px; line-height: 1.5; }
+  .wistar ol { padding-left: 20px; margin: 8px 0 16px; }
+  .wistar li { margin-bottom: 8px; }
+  .wistar .row { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+  .wistar .status { margin-top: 12px; min-height: 22px; }
+  .wistar .ok { color: #2e7d32; }
+  .wistar .err { color: #c62828; }
+  .wistar button { width: 100%; margin-top: 8px; }
+</style>
+
+<div class="wistar">
+  <p data-i18n-html="pair.intro"></p>
+  <ol>
+    <li data-i18n-html="pair.step_near"></li>
+    <li data-i18n-html="pair.step_updown"></li>
+    <li data-i18n-html="pair.step_stop"></li>
+    <li data-i18n-html="pair.step_send"></li>
+  </ol>
+
+  <div class="row">
+    <label for="profile" data-i18n="pair.remote"></label>
+    <select id="profile" class="homey-form-select">
+      <option value="wsre901" selected data-i18n="pair.remote_901"></option>
+      <option value="wsre1101n" data-i18n="pair.remote_1101"></option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="preamble" data-i18n="pair.wakeup"></label>
+    <select id="preamble" class="homey-form-select">
+      <option value="58" selected data-i18n="pair.wakeup_short"></option>
+      <option value="0" data-i18n="pair.wakeup_none"></option>
+    </select>
+  </div>
+
+  <button id="send" class="homey-button-primary-full" data-i18n="pair.send"></button>
+  <button id="next" class="homey-button-secondary-full" data-i18n="pair.continue"></button>
+
+  <div id="status" class="status"></div>
+</div>
+
+<script type="application/javascript">
+  // Texts come from locales/en.json and locales/fr.json.
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    el.textContent = Homey.__(el.getAttribute('data-i18n'));
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+    el.innerHTML = Homey.__(el.getAttribute('data-i18n-html'));
+  });
+  Homey.setTitle(Homey.__('pair.title'));
+
+  var sendButton = document.getElementById('send');
+  var nextButton = document.getElementById('next');
+  var statusEl = document.getElementById('status');
+  var preambleEl = document.getElementById('preamble');
+
+  sendButton.addEventListener('click', function () {
+    sendButton.disabled = true;
+    statusEl.className = 'status';
+    statusEl.textContent = Homey.__('pair.sending');
+
+    Homey.emit('send_pair', {
+      preamblePairs: Number(preambleEl.value),
+      profile: document.getElementById('profile').value,
+    })
+      .then(function (result) {
+        statusEl.className = 'status ok';
+        statusEl.textContent = Homey.__('pair.sent', { address: result.address });
+      })
+      .catch(function (err) {
+        statusEl.className = 'status err';
+        statusEl.textContent = Homey.__('pair.error') + (err && err.message ? err.message : err);
+      })
+      .finally(function () {
+        sendButton.disabled = false;
+      });
+  });
+
+  nextButton.addEventListener('click', function () {
+    Homey.showView('list_devices');
+  });
+</script>

@@ -1,0 +1,40 @@
+{
+  "id": "community.wistar.shutters",
+  "version": "1.0.0",
+  "compatibility": ">=12.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Wistar Shutters",
+    "fr": "Volets Wistar"
+  },
+  "description": {
+    "en": "Control Wistar 433 MHz rolling code roller shutters with Homey Pro, as an extra remote. No motor change, no extra hardware.",
+    "fr": "Pilote les volets roulants Wistar 433 MHz à code tournant avec la Homey Pro, comme une télécommande de plus. Sans changer le moteur ni ajouter de matériel."
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [
+    "homey:wireless:433"
+  ],
+  "brandColor": "#3B5B7A",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Romain Chollet",
+    "email": "76668243+romainchllet@users.noreply.github.com"
+  },
+  "contributors": {
+    "developers": [
+      {
+        "name": "Protocol decoded by bricodx (wistar-volet-mqtt, MIT licence)"
+      }
+    ]
+  }
+}

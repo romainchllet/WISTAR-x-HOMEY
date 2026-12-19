@@ -1,0 +1,15 @@
+{
+  "manchesterUnit": 405,
+  "manchesterMaxUnits": 16,
+  "words": [
+    [0, 1],
+    [1, 0],
+    [0, 0, 0]
+  ],
+  "interval": 6190,
+  "repetitions": 4,
+  "carrier": 433920000,
+  "minimalLength": 65,
+  "maximalLength": 126,
+  "txOnly": true
+}

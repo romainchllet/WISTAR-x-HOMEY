@@ -1,0 +1,26 @@
+{
+  "actions": [
+    {
+      "id": "send_pair_sequence",
+      "title": {
+        "en": "Send the pairing sequence",
+        "fr": "Envoyer la séquence d'appairage"
+      },
+      "hint": {
+        "en": "First put the motor in 'add a remote' mode with the original remote: UP+DOWN together, then STOP 8 times.",
+        "fr": "Mets d'abord le moteur en mode ajout avec la télécommande d'origine : HAUT+BAS ensemble, puis 8 fois STOP."
+      }
+    },
+    {
+      "id": "favorite_position",
+      "title": {
+        "en": "Go to the favourite position",
+        "fr": "Aller à la position favorite"
+      },
+      "hint": {
+        "en": "Sends a long STOP press, like holding STOP on the original remote.",
+        "fr": "Envoie un appui long sur STOP, comme quand on maintient STOP sur la télécommande d'origine."
+      }
+    }
+  ]
+}

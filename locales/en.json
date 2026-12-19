@@ -1,0 +1,29 @@
+{
+  "pair": {
+    "default_name": "Wistar shutter",
+    "title": "Pair the shutter",
+    "repair_title": "Repair the shutter",
+    "intro": "Homey becomes <strong>one more remote</strong> for this shutter. Your original remote keeps working.",
+    "repair_intro": "Pair this shutter again, for example after the motor was reset.",
+    "step_near": "Stand near the shutter, with Homey in range.",
+    "step_updown": "On the <strong>original remote</strong>: press <strong>UP and DOWN at the same time</strong>.",
+    "step_stop": "Within 10 seconds: press <strong>STOP 8 times</strong>. The shutter makes a small <strong>back and forth</strong> move.",
+    "step_send": "Right away, tap <strong>Send pairing</strong> below. The shutter should move back and forth again.",
+    "remote": "Remote",
+    "remote_901": "WSRE901 / Saray Roll (counter goes up)",
+    "remote_1101": "WSRE1101N (counter goes down)",
+    "wakeup": "Wake-up",
+    "wakeup_short": "Short (58 pairs, recommended)",
+    "wakeup_none": "None (if the shutter does not react)",
+    "send": "Send pairing",
+    "continue": "The shutter moved back and forth: continue",
+    "done": "Done",
+    "sending": "Sending (about 3 seconds)...",
+    "sent": "Sequence sent (address __address__). If the shutter moved back and forth, continue. Otherwise repeat steps 2 and 3, then try again with wake-up set to None.",
+    "sent_repair": "Sequence sent (address __address__).",
+    "error": "Error: "
+  },
+  "device": {
+    "invalid_address": "Invalid remote address, remove this shutter and add it again."
+  }
+}
